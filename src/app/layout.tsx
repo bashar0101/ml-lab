@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Sans_Arabic, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, DM_Serif_Display, JetBrains_Mono, Tajawal } from "next/font/google";
 import { VercelInsights } from "@/components/VercelInsights";
 import { DEFAULT_LOCALE, loadUi } from "@/content/load";
 import { localeBootstrapScript } from "@/i18n/bootstrap";
@@ -8,17 +8,18 @@ import { SITE_URL } from "@/site";
 import { themeBootstrapScript } from "@/state/theme";
 import "@/styles/globals.css";
 
-// latin-ext carries Turkish letters (ğ ş ı İ).
+// latin-ext carries Turkish letters (ğ ş ı İ). Headings: DM Serif Display; text and controls: DM Sans; code: JetBrains Mono.
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--font-mono", display: "swap" });
-const serif = Instrument_Serif({
+const serif = DM_Serif_Display({
   subsets: ["latin", "latin-ext"],
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-serif",
   display: "swap",
 });
+const sans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-sans", display: "swap" });
 // Only Arabic pages use it, so English and Turkish pages do not preload it.
-const arabic = IBM_Plex_Sans_Arabic({ subsets: ["arabic"], weight: ["400", "600", "700"], variable: "--font-arabic", display: "swap", preload: false });
+const arabic = Tajawal({ subsets: ["arabic"], weight: ["400", "500", "700"], variable: "--font-arabic", display: "swap", preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const ui = await loadUi(DEFAULT_LOCALE);
@@ -38,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
  */
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={DEFAULT_LOCALE} dir="ltr" data-theme="light" className={`${mono.variable} ${serif.variable} ${arabic.variable}`} suppressHydrationWarning>
+    <html lang={DEFAULT_LOCALE} dir="ltr" data-theme="light" className={`${mono.variable} ${serif.variable} ${sans.variable} ${arabic.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrapScript + ";" + localeBootstrapScript }} />
       </head>
